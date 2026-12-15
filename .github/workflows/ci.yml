@@ -19,3 +19,19 @@ jobs:
       - run: ruff check app
       - run: pytest app/tests -v
 
+  docker:
+    needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: |
+          docker build --build-arg APP_VERSION=${{ github.sha }} \
+            -t ghcr.io/pomidorka281/pipeline-lab-students:${{ github.sha }} app
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ghcr.io/pomidorka281/pipeline-lab-students:${{ github.sha }}
+          severity: CRITICAL
+          scanners: vuln
+          exit-code: '1'
