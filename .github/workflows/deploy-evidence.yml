@@ -32,4 +32,6 @@ jobs:
         run: bash .github/lab-release.sh full-cycle
       - name: Collect logs
         if: failure()
-        run: docker compose logs --tail 80
+        run: |
+          docker compose ps
+          docker compose exec -T artifactory sh -c 'tail -40 var/log/artifactory-request.log var/log/artifactory-request-out.log'

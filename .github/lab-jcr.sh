@@ -17,6 +17,7 @@ remoteRepositories:
     type: docker
     dockerApiVersion: V2
     url: https://ghcr.io
+    enableTokenAuthentication: true
 virtualRepositories:
   docker:
     type: docker
