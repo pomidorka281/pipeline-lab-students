@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   lint-test:
@@ -35,3 +36,15 @@ jobs:
           severity: CRITICAL
           scanners: vuln
           exit-code: '1'
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to GHCR
+        run: |
+          image=ghcr.io/pomidorka281/pipeline-lab-students
+          docker tag "$image:$GITHUB_SHA" "$image:latest"
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:latest"
