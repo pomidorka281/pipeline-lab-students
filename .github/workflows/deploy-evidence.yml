@@ -1,0 +1,24 @@
+name: Artifactory lab demonstration
+
+on:
+  push:
+    branches: [lab-deploy]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start JFrog Container Registry
+        run: docker compose --progress plain up -d --wait --wait-timeout 420
+      - name: JCR health
+        run: |
+          docker compose ps
+          curl -fsS http://localhost:8082/router/api/v1/system/health | jq .
+      - name: Collect logs
+        if: failure()
+        run: docker compose logs --tail 80
