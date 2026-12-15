@@ -1,0 +1,63 @@
+Источник: GitHub Actions, временный runner с JFrog Container Registry.
+https://github.com/pomidorka281/pipeline-lab-students/actions/runs/49626262709/job/152834789628
+
+latest: Pulling from docker/pomidorka281/pipeline-lab-students
+956ffc6bb874: Pulling fs layer
+40748add9f4f: Pulling fs layer
+8134b63c9ab1: Pulling fs layer
+30cf67d7101c: Pulling fs layer
+e3e428093f5e: Pulling fs layer
+286d8c291daa: Pulling fs layer
+89dccff002a2: Pulling fs layer
+ef683e690599: Pulling fs layer
+2078b4b4c6d5: Pulling fs layer
+286d8c291daa: Download complete
+89dccff002a2: Download complete
+956ffc6bb874: Download complete
+ef683e690599: Download complete
+2078b4b4c6d5: Download complete
+8134b63c9ab1: Download complete
+e3e428093f5e: Download complete
+30cf67d7101c: Download complete
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+30cf67d7101c: Pull complete
+286d8c291daa: Pull complete
+e3e428093f5e: Pull complete
+8134b63c9ab1: Pull complete
+89dccff002a2: Pull complete
+ef683e690599: Pull complete
+956ffc6bb874: Pull complete
+2078b4b4c6d5: Pull complete
+Digest: sha256:8553a18ee6ce13ae214ecada8be64240fb6e491a46381bc347e793553cf1123e
+Status: Downloaded newer image for localhost:8081/docker/pomidorka281/pipeline-lab-students:latest
+localhost:8081/docker/pomidorka281/pipeline-lab-students:latest
+$ docker pull localhost:8081/docker/pomidorka281/pipeline-lab-students:latest
+latest: Pulling from docker/pomidorka281/pipeline-lab-students
+Digest: sha256:8553a18ee6ce13ae214ecada8be64240fb6e491a46381bc347e793553cf1123e
+Status: Image is up to date for localhost:8081/docker/pomidorka281/pipeline-lab-students:latest
+localhost:8081/docker/pomidorka281/pipeline-lab-students:latest
+ Network lab-cache_default Creating 
+ Network lab-cache_default Created 
+ Container demo-app Creating 
+ Container demo-app Created 
+ Container demo-app Starting 
+ Container demo-app Started 
+$ curl http://localhost:8080/health
+curl: (56) Recv failure: Connection reset by peer
+{"status":"ok"}
+true
+$ curl http://localhost:8080/
+{"health":"/health","service":"demo-app","version":"ba75b76d26086e4c87e0d5119140c8faa76fbe60"}
+true
+$ docker compose -p lab-cache -f compose.cache.yml ps
+NAME       IMAGE                                                             COMMAND                  SERVICE   CREATED        STATUS        PORTS
+demo-app   localhost:8081/docker/pomidorka281/pipeline-lab-students:latest   "python -m flask --a…"   app       1 second ago   Up 1 second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+ Container demo-app Stopping 
+ Container demo-app Stopped 
+ Container demo-app Removing 
+ Container demo-app Removed 
+ Network lab-cache_default Removing 
+ Network lab-cache_default Removed 
+
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/manifest.json

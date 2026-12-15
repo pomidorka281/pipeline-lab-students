@@ -1,0 +1,190 @@
+Источник: GitHub Actions, временный runner с JFrog Container Registry.
+https://github.com/pomidorka281/pipeline-lab-students/actions/runs/49626262709/job/152834789628
+
+$ docker pull localhost:8081/docker/pomidorka281/pipeline-lab-students:1.0.0
+1.0.0: Pulling from docker/pomidorka281/pipeline-lab-students
+Digest: sha256:4b4c296c07504719d50896706ce76500df9dca82de9a4913de9a5224d331afe0
+Status: Downloaded newer image for localhost:8081/docker/pomidorka281/pipeline-lab-students:1.0.0
+localhost:8081/docker/pomidorka281/pipeline-lab-students:1.0.0
+$ docker tag localhost:8081/docker/pomidorka281/pipeline-lab-students:1.0.0 localhost:8081/docker-staging-local/pipeline-lab-students:1.0.0
+$ docker push localhost:8081/docker-staging-local/pipeline-lab-students:1.0.0
+The push refers to repository [localhost:8081/docker-staging-local/pipeline-lab-students]
+89dccff002a2: Layer already exists
+40748add9f4f: Layer already exists
+2078b4b4c6d5: Layer already exists
+30cf67d7101c: Layer already exists
+e3e428093f5e: Layer already exists
+956ffc6bb874: Layer already exists
+8134b63c9ab1: Layer already exists
+286d8c291daa: Layer already exists
+ef683e690599: Layer already exists
+1.0.0: digest: sha256:4b4c296c07504719d50896706ce76500df9dca82de9a4913de9a5224d331afe0 size: 2003
+$ jf rt docker-promote pipeline-lab-students docker-staging-local docker-release-local --source-tag=1.0.0 --copy
+19:25:50 [Info] Promoted image pipeline-lab-students to: docker-release-local repository.
+$ jf rt s docker-release-local/
+19:25:51 [Info] Searching artifacts...
+19:25:51 [Info] Found 33 artifacts.
+docker-release-local/pipeline-lab-students/0.1.0/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-release-local/pipeline-lab-students/0.1.0/manifest.json
+docker-release-local/pipeline-lab-students/0.1.0/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-release-local/pipeline-lab-students/0.1.0/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-release-local/pipeline-lab-students/0.1.0/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-release-local/pipeline-lab-students/0.1.0/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+docker-release-local/pipeline-lab-students/0.1.0/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-release-local/pipeline-lab-students/0.1.0/sha256__513d6af0b472f913470f774d1fc0b64c2aaa0601dacab3e125fdd82e9d85ab2f
+docker-release-local/pipeline-lab-students/0.1.0/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-release-local/pipeline-lab-students/0.1.0/sha256__892798b27b7b3f4c25b459e30d088f2626fa8d5d5e56963da8bfec9058d29ad4
+docker-release-local/pipeline-lab-students/0.1.0/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-release-local/pipeline-lab-students/0.2.0/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-release-local/pipeline-lab-students/0.2.0/sha256__ef5c6515d47472c4b4f5fd15425f9314ba31710aae70dd28e597bbbaacc462f8
+docker-release-local/pipeline-lab-students/0.2.0/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-release-local/pipeline-lab-students/0.2.0/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+docker-release-local/pipeline-lab-students/0.2.0/sha256__956ffc6bb87440d845ef66208cb490097c273cd17c689a19a005d433ad9007e4
+docker-release-local/pipeline-lab-students/0.2.0/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-release-local/pipeline-lab-students/0.2.0/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-release-local/pipeline-lab-students/0.2.0/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-release-local/pipeline-lab-students/0.2.0/manifest.json
+docker-release-local/pipeline-lab-students/0.2.0/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-release-local/pipeline-lab-students/0.2.0/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-release-local/pipeline-lab-students/1.0.0/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-release-local/pipeline-lab-students/1.0.0/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-release-local/pipeline-lab-students/1.0.0/sha256__39826ad1bd1de61afcef77b413e8ba13e2175805b2cc54a1d7911ad28db04fa9
+docker-release-local/pipeline-lab-students/1.0.0/sha256__956ffc6bb87440d845ef66208cb490097c273cd17c689a19a005d433ad9007e4
+docker-release-local/pipeline-lab-students/1.0.0/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-release-local/pipeline-lab-students/1.0.0/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-release-local/pipeline-lab-students/1.0.0/manifest.json
+docker-release-local/pipeline-lab-students/1.0.0/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-release-local/pipeline-lab-students/1.0.0/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-release-local/pipeline-lab-students/1.0.0/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-release-local/pipeline-lab-students/1.0.0/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+$ DEPLOY_VERSION=1.0.0 docker compose -f docker-compose.deploy.yml pull
+ Image localhost:8081/docker-release-local/pipeline-lab-students:1.0.0 Pulling 
+ Image localhost:8081/docker-release-local/pipeline-lab-students:1.0.0 Pulled 
+$ DEPLOY_VERSION=1.0.0 docker compose -f docker-compose.deploy.yml up -d
+time="2026-12-15T19:25:51Z" level=warning msg="Found orphan containers ([artifactory artifactory-postgres]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container demo-app Recreate 
+ Container demo-app Recreated 
+ Container demo-app Starting 
+ Container demo-app Started 
+$ curl http://localhost:8080/health
+curl: (56) Recv failure: Connection reset by peer
+{"status":"ok"}
+true
+$ curl http://localhost:8080/
+{"health":"/health","service":"demo-app","version":"1.0.0"}
+true
+$ docker compose -f docker-compose.deploy.yml ps
+NAME                   IMAGE                                                             COMMAND                  SERVICE       CREATED          STATUS                   PORTS
+artifactory            releases-docker.jfrog.io/jfrog/artifactory-jcr:latest             "/usr/local/bin/fips…"   artifactory   3 minutes ago    Up 3 minutes (healthy)   0.0.0.0:8081-8082->8081-8082/tcp, [::]:8081-8082->8081-8082/tcp
+artifactory-postgres   postgres:16-alpine                                                "docker-entrypoint.s…"   postgres      3 minutes ago    Up 3 minutes (healthy)   5432/tcp
+demo-app               localhost:8081/docker-release-local/pipeline-lab-students:1.0.0   "python -m flask --a…"   app           11 seconds ago   Up 1 second              0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+$ docker pull localhost:8081/docker/pomidorka281/pipeline-lab-students:1.0.1
+1.0.1: Pulling from docker/pomidorka281/pipeline-lab-students
+Digest: sha256:d4c2e2a85fedc393d73d40ba9f0ab761aae7e392d4492a50af870421896b31a5
+Status: Downloaded newer image for localhost:8081/docker/pomidorka281/pipeline-lab-students:1.0.1
+localhost:8081/docker/pomidorka281/pipeline-lab-students:1.0.1
+$ docker tag localhost:8081/docker/pomidorka281/pipeline-lab-students:1.0.1 localhost:8081/docker-staging-local/pipeline-lab-students:1.0.1
+$ docker push localhost:8081/docker-staging-local/pipeline-lab-students:1.0.1
+The push refers to repository [localhost:8081/docker-staging-local/pipeline-lab-students]
+e3e428093f5e: Layer already exists
+ef683e690599: Layer already exists
+89dccff002a2: Layer already exists
+2078b4b4c6d5: Layer already exists
+40748add9f4f: Layer already exists
+30cf67d7101c: Layer already exists
+286d8c291daa: Layer already exists
+8134b63c9ab1: Layer already exists
+956ffc6bb874: Layer already exists
+1.0.1: digest: sha256:d4c2e2a85fedc393d73d40ba9f0ab761aae7e392d4492a50af870421896b31a5 size: 2003
+$ jf rt docker-promote pipeline-lab-students docker-staging-local docker-release-local --source-tag=1.0.1 --copy
+19:26:03 [Info] Promoted image pipeline-lab-students to: docker-release-local repository.
+$ jf rt s docker-release-local/
+19:26:03 [Info] Searching artifacts...
+19:26:04 [Info] Found 44 artifacts.
+docker-release-local/pipeline-lab-students/0.1.0/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-release-local/pipeline-lab-students/0.1.0/manifest.json
+docker-release-local/pipeline-lab-students/0.1.0/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-release-local/pipeline-lab-students/0.1.0/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-release-local/pipeline-lab-students/0.1.0/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-release-local/pipeline-lab-students/0.1.0/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+docker-release-local/pipeline-lab-students/0.1.0/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-release-local/pipeline-lab-students/0.1.0/sha256__513d6af0b472f913470f774d1fc0b64c2aaa0601dacab3e125fdd82e9d85ab2f
+docker-release-local/pipeline-lab-students/0.1.0/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-release-local/pipeline-lab-students/0.1.0/sha256__892798b27b7b3f4c25b459e30d088f2626fa8d5d5e56963da8bfec9058d29ad4
+docker-release-local/pipeline-lab-students/0.1.0/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-release-local/pipeline-lab-students/0.2.0/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-release-local/pipeline-lab-students/0.2.0/sha256__ef5c6515d47472c4b4f5fd15425f9314ba31710aae70dd28e597bbbaacc462f8
+docker-release-local/pipeline-lab-students/0.2.0/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-release-local/pipeline-lab-students/0.2.0/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+docker-release-local/pipeline-lab-students/0.2.0/sha256__956ffc6bb87440d845ef66208cb490097c273cd17c689a19a005d433ad9007e4
+docker-release-local/pipeline-lab-students/0.2.0/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-release-local/pipeline-lab-students/0.2.0/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-release-local/pipeline-lab-students/0.2.0/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-release-local/pipeline-lab-students/0.2.0/manifest.json
+docker-release-local/pipeline-lab-students/0.2.0/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-release-local/pipeline-lab-students/0.2.0/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-release-local/pipeline-lab-students/1.0.0/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-release-local/pipeline-lab-students/1.0.0/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-release-local/pipeline-lab-students/1.0.0/sha256__39826ad1bd1de61afcef77b413e8ba13e2175805b2cc54a1d7911ad28db04fa9
+docker-release-local/pipeline-lab-students/1.0.0/sha256__956ffc6bb87440d845ef66208cb490097c273cd17c689a19a005d433ad9007e4
+docker-release-local/pipeline-lab-students/1.0.0/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-release-local/pipeline-lab-students/1.0.0/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-release-local/pipeline-lab-students/1.0.0/manifest.json
+docker-release-local/pipeline-lab-students/1.0.0/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-release-local/pipeline-lab-students/1.0.0/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-release-local/pipeline-lab-students/1.0.0/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-release-local/pipeline-lab-students/1.0.0/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+docker-release-local/pipeline-lab-students/1.0.1/sha256__956ffc6bb87440d845ef66208cb490097c273cd17c689a19a005d433ad9007e4
+docker-release-local/pipeline-lab-students/1.0.1/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-release-local/pipeline-lab-students/1.0.1/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-release-local/pipeline-lab-students/1.0.1/sha256__06b8c7c7ca74d55fae3f3d79bb8d57950f3c8d4ffaca8ad5e3043ebf1e8f14f6
+docker-release-local/pipeline-lab-students/1.0.1/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-release-local/pipeline-lab-students/1.0.1/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-release-local/pipeline-lab-students/1.0.1/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-release-local/pipeline-lab-students/1.0.1/manifest.json
+docker-release-local/pipeline-lab-students/1.0.1/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-release-local/pipeline-lab-students/1.0.1/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-release-local/pipeline-lab-students/1.0.1/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+$ DEPLOY_VERSION=1.0.1 docker compose -f docker-compose.deploy.yml pull
+ Image localhost:8081/docker-release-local/pipeline-lab-students:1.0.1 Pulling 
+ Image localhost:8081/docker-release-local/pipeline-lab-students:1.0.1 Pulled 
+$ DEPLOY_VERSION=1.0.1 docker compose -f docker-compose.deploy.yml up -d
+time="2026-12-15T19:26:04Z" level=warning msg="Found orphan containers ([artifactory artifactory-postgres]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container demo-app Recreate 
+ Container demo-app Recreated 
+ Container demo-app Starting 
+ Container demo-app Started 
+$ curl http://localhost:8080/health
+curl: (56) Recv failure: Connection reset by peer
+{"status":"ok"}
+true
+$ curl http://localhost:8080/
+{"health":"/health","service":"demo-app","version":"1.0.1"}
+true
+$ docker compose -f docker-compose.deploy.yml ps
+NAME                   IMAGE                                                             COMMAND                  SERVICE       CREATED          STATUS                   PORTS
+artifactory            releases-docker.jfrog.io/jfrog/artifactory-jcr:latest             "/usr/local/bin/fips…"   artifactory   3 minutes ago    Up 3 minutes (healthy)   0.0.0.0:8081-8082->8081-8082/tcp, [::]:8081-8082->8081-8082/tcp
+artifactory-postgres   postgres:16-alpine                                                "docker-entrypoint.s…"   postgres      3 minutes ago    Up 3 minutes (healthy)   5432/tcp
+demo-app               localhost:8081/docker-release-local/pipeline-lab-students:1.0.1   "python -m flask --a…"   app           11 seconds ago   Up 1 second              0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+$ DEPLOY_VERSION=1.0.0 docker compose -f docker-compose.deploy.yml pull
+ Image localhost:8081/docker-release-local/pipeline-lab-students:1.0.0 Pulling 
+ Image localhost:8081/docker-release-local/pipeline-lab-students:1.0.0 Pulled 
+$ DEPLOY_VERSION=1.0.0 docker compose -f docker-compose.deploy.yml up -d
+time="2026-12-15T19:26:16Z" level=warning msg="Found orphan containers ([artifactory artifactory-postgres]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container demo-app Recreate 
+ Container demo-app Recreated 
+ Container demo-app Starting 
+ Container demo-app Started 
+$ curl http://localhost:8080/health
+curl: (56) Recv failure: Connection reset by peer
+{"status":"ok"}
+true
+$ curl http://localhost:8080/
+{"health":"/health","service":"demo-app","version":"1.0.0"}
+true
+$ docker compose -f docker-compose.deploy.yml ps
+NAME                   IMAGE                                                             COMMAND                  SERVICE       CREATED          STATUS                   PORTS
+artifactory            releases-docker.jfrog.io/jfrog/artifactory-jcr:latest             "/usr/local/bin/fips…"   artifactory   4 minutes ago    Up 3 minutes (healthy)   0.0.0.0:8081-8082->8081-8082/tcp, [::]:8081-8082->8081-8082/tcp
+artifactory-postgres   postgres:16-alpine                                                "docker-entrypoint.s…"   postgres      4 minutes ago    Up 4 minutes (healthy)   5432/tcp
+demo-app               localhost:8081/docker-release-local/pipeline-lab-students:1.0.0   "python -m flask --a…"   app           11 seconds ago   Up 1 second              0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+Откат к 1.0.0: 12 сек.

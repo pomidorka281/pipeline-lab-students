@@ -1,0 +1,53 @@
+Локальная проверка в терминале. Compose временно скачивал образы напрямую из публичного GHCR.
+
+$ DEPLOY_VERSION=0.1.0 docker compose -f .git/compose.ghcr.yml pull
+$ DEPLOY_VERSION=0.1.0 docker compose -f .git/compose.ghcr.yml up -d
+$ curl http://localhost:8080/health
+{"status":"ok"}
+$ curl http://localhost:8080/
+{"service":"demo-app","version":"0.1.0"}
+$ docker compose ps
+pipeline-ghcr-demo   ghcr.io/pomidorka281/pipeline-lab-students:0.1.0   "python -m flask --a…"   app       2 seconds ago   Up 1 second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+$ DEPLOY_VERSION=0.2.0 docker compose -f .git/compose.ghcr.yml pull
+$ DEPLOY_VERSION=0.2.0 docker compose -f .git/compose.ghcr.yml up -d
+$ curl http://localhost:8080/health
+{"status":"ok"}
+$ curl http://localhost:8080/
+{"health":"/health","service":"demo-app","version":"0.2.0"}
+$ docker compose ps
+pipeline-ghcr-demo   ghcr.io/pomidorka281/pipeline-lab-students:0.2.0   "python -m flask --a…"   app       3 seconds ago   Up 1 second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+Деплой 0.2.0: 9 сек.
+$ DEPLOY_VERSION=0.1.0 docker compose -f .git/compose.ghcr.yml pull
+$ DEPLOY_VERSION=0.1.0 docker compose -f .git/compose.ghcr.yml up -d
+$ curl http://localhost:8080/health
+{"status":"ok"}
+$ curl http://localhost:8080/
+{"service":"demo-app","version":"0.1.0"}
+$ docker compose ps
+pipeline-ghcr-demo   ghcr.io/pomidorka281/pipeline-lab-students:0.1.0   "python -m flask --a…"   app       3 seconds ago   Up 1 second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+Откат к 0.1.0: 7 сек.
+$ DEPLOY_VERSION=1.0.0 docker compose -f .git/compose.ghcr.yml pull
+$ DEPLOY_VERSION=1.0.0 docker compose -f .git/compose.ghcr.yml up -d
+$ curl http://localhost:8080/health
+{"status":"ok"}
+$ curl http://localhost:8080/
+{"health":"/health","service":"demo-app","version":"1.0.0"}
+$ docker compose ps
+pipeline-ghcr-demo   ghcr.io/pomidorka281/pipeline-lab-students:1.0.0   "python -m flask --a…"   app       3 seconds ago   Up 1 second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+$ DEPLOY_VERSION=1.0.1 docker compose -f .git/compose.ghcr.yml pull
+$ DEPLOY_VERSION=1.0.1 docker compose -f .git/compose.ghcr.yml up -d
+$ curl http://localhost:8080/health
+{"status":"ok"}
+$ curl http://localhost:8080/
+{"health":"/health","service":"demo-app","version":"1.0.1"}
+$ docker compose ps
+pipeline-ghcr-demo   ghcr.io/pomidorka281/pipeline-lab-students:1.0.1   "python -m flask --a…"   app       3 seconds ago   Up 1 second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+$ DEPLOY_VERSION=1.0.0 docker compose -f .git/compose.ghcr.yml pull
+$ DEPLOY_VERSION=1.0.0 docker compose -f .git/compose.ghcr.yml up -d
+$ curl http://localhost:8080/health
+{"status":"ok"}
+$ curl http://localhost:8080/
+{"health":"/health","service":"demo-app","version":"1.0.0"}
+$ docker compose ps
+pipeline-ghcr-demo   ghcr.io/pomidorka281/pipeline-lab-students:1.0.0   "python -m flask --a…"   app       3 seconds ago   Up 1 second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+Откат к 1.0.0: 8 сек.

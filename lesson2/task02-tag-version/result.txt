@@ -1,0 +1,58 @@
+Источник: GitHub Actions, временный runner с JFrog Container Registry.
+https://github.com/pomidorka281/pipeline-lab-students/actions/runs/49626262709/job/152834789628
+
+$ docker pull localhost:8081/docker/pomidorka281/pipeline-lab-students:0.1.0
+0.1.0: Pulling from docker/pomidorka281/pipeline-lab-students
+892798b27b7b: Pulling fs layer
+892798b27b7b: Download complete
+892798b27b7b: Pull complete
+Digest: sha256:6c22d7b3a4a6916d07701cd7e0f18aae1cff3224e9a76d0f81517f039fc46782
+Status: Downloaded newer image for localhost:8081/docker/pomidorka281/pipeline-lab-students:0.1.0
+localhost:8081/docker/pomidorka281/pipeline-lab-students:0.1.0
+ Network lab-cache_default Creating 
+ Network lab-cache_default Created 
+ Container demo-app Creating 
+ Container demo-app Created 
+ Container demo-app Starting 
+ Container demo-app Started 
+$ curl http://localhost:8080/health
+curl: (56) Recv failure: Connection reset by peer
+{"status":"ok"}
+true
+$ curl http://localhost:8080/
+{"service":"demo-app","version":"0.1.0"}
+true
+$ docker compose -p lab-cache -f compose.cache.yml ps
+NAME       IMAGE                                                            COMMAND                  SERVICE   CREATED        STATUS        PORTS
+demo-app   localhost:8081/docker/pomidorka281/pipeline-lab-students:0.1.0   "python -m flask --a…"   app       1 second ago   Up 1 second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+ Container demo-app Stopping 
+ Container demo-app Stopped 
+ Container demo-app Removing 
+ Container demo-app Removed 
+ Network lab-cache_default Removing 
+ Network lab-cache_default Removed 
+$ jf rt s docker-ghcr-cache/
+19:25:21 [Info] Searching artifacts...
+19:25:21 [Info] Found 22 artifacts.
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/manifest.json
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__655693b0dfbb1650c0d20c5c164a8df7f52318d2a616619fa1a8d5c387feec13
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__956ffc6bb87440d845ef66208cb490097c273cd17c689a19a005d433ad9007e4
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/latest/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/manifest.json
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__8134b63c9ab1faf270d253cbf4b2995cca87c707778f0f52d732ec2feeef8414
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__ef683e6905995c8fbbcd99b53f39a772c67912f63fa970e0169039a475dca4da
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__89dccff002a27dcfb92cd7716d6325c26a79746a9ee4698b46fc486c9ce62d80
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__2078b4b4c6d50be307cb9c3db35e80875dc5b92c970cc74e3c074e35462ace54
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__513d6af0b472f913470f774d1fc0b64c2aaa0601dacab3e125fdd82e9d85ab2f
+docker-ghcr-cache/pomidorka281/pipeline-lab-students/0.1.0/sha256__892798b27b7b3f4c25b459e30d088f2626fa8d5d5e56963da8bfec9058d29ad4

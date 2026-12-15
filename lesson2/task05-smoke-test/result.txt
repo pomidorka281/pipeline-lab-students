@@ -1,0 +1,15 @@
+$ docker run -d --name lab-pipeline-smoke-failed -p 127.0.0.1:18080:8000 pipeline-lab-students:smoke-failed
+ccc63cd7741cf9492780cfdfc1523bce9855d5b80c868a2291d085bbc239a80d
+$ curl -fsS --retry 2 --retry-all-errors --retry-delay 1 http://127.0.0.1:18080/health
+curl: (52) Empty reply from server
+curl: (22) The requested URL returned error: 500
+curl: (22) The requested URL returned error: 500
+curl exit code: 22
+lab-pipeline-smoke-failed
+$ docker run -d --name lab-pipeline-smoke -p 127.0.0.1:18080:8000 pipeline-lab-students:1.0.0
+9f27d3eaef4933fcf8e5727a1a029167043c3fb6b6cb42286f5e7b3afcb9118e
+$ curl -fsS --retry 5 --retry-all-errors --retry-delay 1 http://127.0.0.1:18080/health
+curl: (52) Empty reply from server
+{"status":"ok"}
+$ curl -fsS http://127.0.0.1:18080/
+{"service":"demo-app","version":"1.0.0"}
