@@ -15,10 +15,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Start JFrog Container Registry
         run: docker compose --progress plain up -d --wait --wait-timeout 420
-      - name: JCR health
+      - name: Install JFrog CLI
         run: |
-          docker compose ps
-          curl -fsS http://localhost:8082/router/api/v1/system/health | jq .
+          curl -fLsS --retry 3 https://releases.jfrog.io/artifactory/jfrog-cli/v2-jf/2.98.0/jfrog-cli-linux-amd64/jf -o "$RUNNER_TEMP/jf"
+          chmod +x "$RUNNER_TEMP/jf"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Configure JCR
+        run: bash .github/lab-jcr.sh
+      - name: Lesson 1 and task 2
+        run: bash .github/lab-release.sh verify-cache
+      - name: Task 6 promotion
+        run: bash .github/lab-release.sh promotion
+      - name: Task 7 rollback
+        run: bash .github/lab-release.sh rollback
+      - name: Task 8 full cycle
+        run: bash .github/lab-release.sh full-cycle
       - name: Collect logs
         if: failure()
         run: docker compose logs --tail 80
